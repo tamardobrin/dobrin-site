@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 טיפים ל-Motion Graphics עם Claude</title>
+<meta name="description" content="כל הפרומפטים מהסרטון: איך לקבל מ-Claude סרטוני Motion Graphics שנראים מקצועיים.">
+<meta property="og:title" content="8 טיפים ל-Motion Graphics עם Claude">
+<meta property="og:description" content="כל הפרומפטים מהסרטון, מוכנים להעתקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --ink: #222222;
+    --muted: #6b6560;
+    --line: #ebe6df;
+    --accent: #d97757;
+    --accent-ink: #ffffff;
+    --accent-soft: #fbeee8;
+    --code-bg: #f3efe9;
+    --shadow: 0 1px 2px rgba(34,34,34,.04), 0 8px 24px rgba(34,34,34,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #181614; --card: #221f1c; --ink: #f2eee9; --muted: #a8a099; --line: #35302b;
+      --accent: #e08a6c; --accent-ink: #1a1512; --accent-soft: #3a2a23; --code-bg: #2b2723; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #181614; --card: #221f1c; --ink: #f2eee9; --muted: #a8a099; --line: #35302b;
+    --accent: #e08a6c; --accent-ink: #1a1512; --accent-soft: #3a2a23; --code-bg: #2b2723; --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 16px 56px; }
+
+  .home {
+    display: inline-block; margin-bottom: 28px;
+    direction: ltr; unicode-bidi: isolate;
+    font-weight: 700; font-size: 15px; letter-spacing: .02em;
+    color: var(--muted); text-decoration: none;
+  }
+  .home:hover { color: var(--ink); }
+  .home .ai { color: var(--accent); }
+  h1 {
+    font-weight: 900;
+    font-size: clamp(32px, 8vw, 46px);
+    line-height: 1.12;
+    margin: 0 0 28px;
+    letter-spacing: -0.01em;
+  }
+  .lead { color: var(--muted); font-size: 19px; margin: 0 0 28px; }
+  .en { direction: ltr; unicode-bidi: isolate; }
+
+  section { margin-top: 44px; }
+  h2 { font-size: 23px; font-weight: 700; margin: 0 0 16px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card p { margin: 0; }
+  .card p + p { margin-top: 8px; }
+
+  .addr {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 10px 10px 16px; padding-inline-start: 16px;
+  }
+  .addr code {
+    flex: 1; min-width: 0;
+    direction: ltr; text-align: left; unicode-bidi: isolate;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .download {
+    border: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--accent); color: var(--accent-ink);
+    font-family: inherit; font-size: 19px; font-weight: 700;
+    text-decoration: none;
+    transition: transform .12s ease, filter .12s ease;
+    margin-top: 12px;
+  }
+  .download:hover { filter: brightness(1.05); }
+  .download:active { transform: scale(.985); }
+  .download svg { width: 22px; height: 22px; flex: none; }
+  .under { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+
+  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: s; }
+  ol.steps li {
+    counter-increment: s;
+    position: relative;
+    padding: 18px 20px;
+    padding-inline-start: 64px;
+  }
+  ol.steps li::before {
+    content: counter(s);
+    position: absolute; inset-inline-start: 18px; top: 18px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 16px;
+  }
+  ol.steps strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  ol.steps p { margin: 0; color: var(--muted); }
+  .ui {
+    direction: ltr; unicode-bidi: isolate;
+    font-weight: 500; color: var(--ink);
+    background: var(--code-bg); border-radius: 6px; padding: 1px 7px;
+    white-space: nowrap;
+  }
+
+  .plugins { display: grid; gap: 14px; }
+  .plugin h3 {
+    margin: 0 0 6px; font-size: 19px; font-weight: 700;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .plugin h3 .name { direction: ltr; unicode-bidi: isolate; }
+  .plugin p { color: var(--muted); }
+  .tag {
+    font-size: 13px; font-weight: 500; line-height: 1.4;
+    border-radius: 999px; padding: 2px 10px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .tag.easy { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+  .group { font-size: 15px; font-weight: 500; color: var(--muted); margin: 26px 0 10px; }
+
+  .copybox { position: relative; margin-top: 12px; }
+  .copybox pre {
+    margin: 0;
+    background: var(--code-bg);
+    border-radius: 12px;
+    padding: 14px 16px 50px;
+    white-space: pre-wrap; word-break: break-word;
+    font-family: inherit; font-size: 15px; color: var(--ink);
+  }
+  .copybox pre.ltr { direction: ltr; text-align: left; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 14px; }
+  .copy {
+    position: absolute; bottom: 10px; inset-inline-end: 10px;
+    font-family: inherit; font-size: 14px; font-weight: 500;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 8px; padding: 6px 12px; cursor: pointer;
+  }
+  .addr .copy { position: static; flex: none; }
+  .copy.done { color: var(--accent); border-color: var(--accent); }
+
+  .note {
+    border-inline-start: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    margin-top: 16px;
+  }
+  .note p { margin: 0; }
+
+  summary {
+    cursor: pointer; font-weight: 500; font-size: 18px;
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .chev { transition: transform .15s ease; color: var(--muted); }
+  details[open] summary .chev { transform: rotate(180deg); }
+  details .body { color: var(--muted); margin-top: 10px; }
+  details .body p { margin: 0 0 8px; }
+  details .body a { color: var(--accent); }
+
+  footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+
+  <a class="home" href="/">TAMAR DOBRIN | <span class="ai">AI</span></a>
+
+  <h1>8 טיפים ל-Motion Graphics עם Claude</h1>
+
+  <div class="card">
+    <p><strong>מה צריך?</strong></p>
+    <p style="color:var(--muted)"><span class="ui">Claude Code</span> במחשב (דורש מנוי בתשלום). את השאר, כמו Remotion וכלי הווידאו, Claude מתקין בעצמו. אתם רק מאשרים.</p>
+  </div>
+
+  <section>
+    <h2>לפני שמתחילים</h2>
+    <ol class="steps">
+      <li class="card"><strong>פותחים תיקייה לפרויקט</strong><p>ופותחים אותה ב-Claude Code.</p></li>
+      <li class="card"><strong>יוצרים בה תיקייה בשם <span class="ui">assets</span></strong><p>ושמים בה מה שיש לכם: לוגו (SVG או PNG באיכות גבוהה), צילומי מסך של המוצר, צבעים ופונטים של המותג.</p></li>
+      <li class="card"><strong>רפרנס (לא חובה)</strong><p>סרטון שאתם אוהבים, בשם <span class="ui">ref.mp4</span>.</p></li>
+      <li class="card"><strong>ממלאים את הסוגריים</strong><p>בפרומפטים, איפה שכתוב <span class="ui">[...]</span>, שמים את הפרטים שלכם.</p></li>
+    </ol>
+    <div class="note"><p>אין לכם חלק מהקבצים? מוחקים את השורה מהפרומפט, או כותבים ל-Claude מה חסר. הוא יסתדר עם מה שיש.</p></div>
+  </section>
+
+  <section>
+    <h2>פרומפט פתיחה</h2>
+    <div class="card"><p style="color:var(--muted)">משלב את כל הטיפים בפרומפט אחד, ועוצר לאישור שלכם בכל שלב.</p><div class="copybox"><pre class="ltr" id="p0">Make a [20]-second motion graphics video about [your product or idea], using Remotion.
+Work in stages and stop for my approval at each one:
+1. Use only the files in the assets folder. Don&#x27;t invent a logo, colors or UI. If something is missing, ask me.
+2. Before any code, give me a numbered storyboard table: shot, frames, what we see, what we hear. 120 BPM, every cut on a beat. Wait for my approval.
+3. No cross dissolves: every shot ends with an object that transforms into the next shot&#x27;s object. Keep the action dead-center.
+4. The camera always moves, and every shot has one hero moment.
+5. Visuals first. No sound until I approve the picture.</pre><button class="copy" data-target="p0" type="button">העתקה</button></div></div>
+  </section>
+
+  <section>
+    <h2>הפרומפט לכל טיפ</h2>
+    <div class="plugins">
+      <div class="card plugin">
+        <h3>1. חומרים אמיתיים</h3>
+        <p>בלי חומרים אמיתיים Claude ממציא, ומה שהוא ממציא נראה כמו תבנית.</p>
+        <div class="copybox"><pre class="ltr" id="p1">Use only the files in the assets folder (logo, screenshots, brand colors and fonts). Don&#x27;t invent a logo, colors or UI. If something is missing, ask me for it.</pre><button class="copy" data-target="p1" type="button">העתקה</button></div>
+      </div>
+      <div class="card plugin">
+        <h3>2. רפרנס במקום תיאור</h3>
+        <p>שימו בתיקייה סרטון שאתם אוהבים בשם <span class="ui">ref.mp4</span>. Claude לוקח ממנו רק את הסגנון.</p>
+        <div class="copybox"><pre class="ltr" id="p2">Here is a reference video I like: ref.mp4. Extract a frame every 0.5 seconds and write style-guide.md: palette, typography, shot lengths, transition types, camera moves, texture, and how text enters and exits. Take the style only, never the content, logos, characters or text.</pre><button class="copy" data-target="p2" type="button">העתקה</button></div>
+      </div>
+      <div class="card plugin">
+        <h3>3. סטוריבורד לפני קוד</h3>
+        <p>לשנות שורה בטבלה לוקח שנייה. לשנות סרטון שכבר מרונדר לוקח נצח.</p>
+        <div class="copybox"><pre class="ltr" id="p3">Before writing any code, give me a numbered storyboard table: shot, frames, what we see, what we hear. 120 BPM (a beat every 15 frames at 30fps), and every cut lands on a beat. Wait for my approval.</pre><button class="copy" data-target="p3" type="button">העתקה</button></div>
+      </div>
+      <div class="card plugin">
+        <h3>4. בלי Cross Dissolve</h3>
+        <p>כל שוט הופך לשוט הבא, כדי שהעין תעקוב אחרי צורה אחת לאורך כל הסרטון.</p>
+        <div class="copybox"><pre class="ltr" id="p4">No cross dissolves. Every shot ends with an object that transforms into the next shot&#x27;s object (for example a cup becomes a clock, the clock becomes an app icon, and the icon becomes a phone). Keep the main action dead-center so the eye never has to jump.</pre><button class="copy" data-target="p4" type="button">העתקה</button></div>
+      </div>
+      <div class="card plugin">
+        <h3>5. אין פריים קפוא</h3>
+        <p>המצלמה תמיד זזה, ובכל שוט יש רגע שיא אחד.</p>
+        <div class="copybox"><pre class="ltr" id="p5">The camera is always moving: push in, pull out, a slight 3D turn. Every shot has exactly one hero moment with a scale overshoot, a flash and a small shake. Text enters word by word, sliding up, with no fades and no bounces.</pre><button class="copy" data-target="p5" type="button">העתקה</button></div>
+      </div>
+      <div class="card plugin">
+        <h3>6. ביקורת עצמית עד 8</h3>
+        <p>הטיפ שעושה את ההבדל הכי גדול. אם הוא נותן לעצמו 9 על גרסה ראשונה, תהיו חשדניים.</p>
+        <div class="copybox"><pre class="ltr" id="p6">Extract frames from every hero moment of the video. Score 1-10 on: concept, motion, look, rhythm, sound, polish. Compare against my reference video, not your previous draft. Be harsh: a first draft should not get a 9. Fix every category below 8, re-render, and show me the scores again.</pre><button class="copy" data-target="p6" type="button">העתקה</button></div><p style="margin-top:12px">ולתיקון נקודתי:</p><div class="copybox"><pre class="ltr" id="p6b">Lock everything that already works. Change only [X].</pre><button class="copy" data-target="p6b" type="button">העתקה</button></div>
+      </div>
+      <div class="card plugin">
+        <h3>7. סאונד בסוף</h3>
+        <p>כל שינוי בתזמון אחרי שהסאונד בפנים שובר את הסנכרון.</p>
+        <div class="copybox"><pre class="ltr" id="p7">Don&#x27;t add any sound until I approve the picture. Then write one cues file with the frame of every event, and build both the animation timing and the sound from that same file.</pre><button class="copy" data-target="p7" type="button">העתקה</button></div>
+      </div>
+      <div class="card plugin">
+        <h3>8. ספריית אפקטים אמיתית</h3>
+        <p>אפקטים ש-Claude מסנתז מקוד נשמעים גרוע. הורידו כמה אפקטים מהספריות למטה לתיקייה <span class="ui">sfx</span>.</p>
+        <div class="copybox"><pre class="ltr" id="p8">Don&#x27;t synthesize sound effects in code. Use the real sound effects in the sfx folder. Place each one on its exact frame from the cues file: whooshes and hits by their peak, clicks and chimes by their start. Keep the sound under the music and limit the master to -1 dB.</pre><button class="copy" data-target="p8" type="button">העתקה</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ספריות אפקטים חינמיות</h2>
+    <div class="card" style="display:grid;gap:12px">
+      <p><a href="https://pixabay.com/sound-effects/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Pixabay</a> <span style="color:var(--muted)">· חינם, בלי קרדיט</span></p>
+      <p><a href="https://mixkit.co/free-sound-effects/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Mixkit</a> <span style="color:var(--muted)">· חינם</span></p>
+      <p><a href="https://freesound.org/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Freesound</a> <span style="color:var(--muted)">· חינם, לבדוק את רישיון ה-CC של כל אפקט</span></p>
+      <p><a href="https://openverse.org/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Openverse</a> <span style="color:var(--muted)">· חיפוש חינמי, לבדוק את הרישיון של כל אפקט</span></p>
+    </div>
+  </section>
+
+  <footer>הפרומפט הוא רק 10% מהתוצאה. כל המסביב זה ה-90% האחרים ✨</footer>
+
+</main>
+<script>
+  function copyText(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); onDone(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      copyText(document.getElementById(btn.dataset.target).textContent, function () {
+        btn.textContent = "הועתק ✓";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = "העתקה"; btn.classList.remove("done"); }, 1800);
+      });
+    });
+  });
+</script>
+</body>
+</html>
